@@ -1,0 +1,41 @@
+<!--lo que muestra-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio sesion - CleanAirForAll</title>
+    <link rel="stylesheet" href="recovery.css">
+</head>
+
+<body>
+    <!-- Cabecera -->
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title">CleanAirForAll</h1>
+            <button class="header__button" [routerLink]="['/register']">CREAR CUENTA</button>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <h2 class="main-content__title">RECUPERAR CUENTA</h2>
+
+            <form class="login-form" (ngSubmit)="onPasswordReset()" #recoveryForm="ngForm">
+                <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+                <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-input"
+                        placeholder="userautomotive@email.com" [(ngModel)]="email" required [disabled]="isLoading">
+                </div>
+                <button type="submit" class="recovery-button" [disabled]="isLoading || !recoveryForm.form.valid">
+                    <span *ngIf="isLoading">Enviando...</span>
+                    <span *ngIf="!isLoading">ENVIAR CORREO DE RECUPERACIÓN</span>
+                </button>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

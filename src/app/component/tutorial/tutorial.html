@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Monitoreo Ambiental</title>
+    <link rel="stylesheet" href="tutorial.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+</head>
+
+<body>
+    <div class="container">
+
+
+        <main class="main-content">
+            <!-- Contenido principal -->
+            <h2 class="main-content__title">Tutorial</h2>
+
+            <div class="cards-container">
+                <div class="card" (click)="openModal('/assets/images/tutorial1.png')">
+                    <img src="/assets/images/tutorial1.png" alt="Tutorial 1">
+                    <p>Dashboard principal</p>
+                </div>
+
+                <div class="card" (click)="openModal('/assets/images/tutorial2.png')">
+                    <img src="/assets/images/tutorial2.png" alt="Tutorial 2">
+                    <p>Predicciones</p>
+                </div>
+
+                <div class="card" (click)="openModal('/assets/images/tutorial2.png')">
+                    <img src="/assets/images/tutorial2.png" alt="Tutorial 3">
+                    <p>Datos crudos del sensor</p>
+                </div>
+                <!-- <div class="card" (click)="openModal('/assets/images/cerrarsesion.png')">
+                    <img src="/assets/images/cerrarsesion.png" alt="Tutorial 4">
+                    <p>Logout</p>
+                </div>
+                <div class="card" (click)="openModal('/assets/images/reporte.jpg')">
+                    <img src="/assets/images/reporte.jpg" alt="Tutorial 5">
+                    <p>Reportes</p>
+                </div> -->
+            </div>
+
+            <!-- Modal para mostrar la imagen -->
+            <div id="imageModal" class="modal" (click)="closeModal()" [style.display]="modalOpen ? 'block' : 'none'">
+                <span class="close" (click)="closeModal()">&times;</span>
+                <img class="modal-content" [src]="modalImgSrc" id="imgInModal">
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

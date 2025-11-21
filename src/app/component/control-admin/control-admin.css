@@ -1,0 +1,78 @@
+.main-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* columna 1 pequeña, columna 2 más ancha */  /* 2 columnas fijas */
+  grid-template-rows: auto, auto;    /* 2 filas fijas */
+  grid-template-areas:
+  "air-quality data"
+  "history filters";
+  gap: 16px;
+  padding: 20px;
+  height: 100vh; /* Opcional: altura de toda la pantalla para distribución simétrica */
+  box-sizing: border-box;
+}
+
+
+/*Diseño De data*/
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #3d3d3d;
+  color: white;
+  padding: 10px 20px;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  flex: 1;
+  text-align: center;
+}
+
+.menu-btn,
+.admin-btn {
+  background: #007bff;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  padding: 20px;
+  background-color: #f1f1f1;
+  height: calc(100vh - 60px);
+  box-sizing: border-box;
+}
+
+.console-log {
+  grid-row: span 2;
+  background: #e6e6e6;
+  padding: 16px;
+  border: 1px solid #ccc;
+  overflow-y: auto;
+}
+
+.console-log h2 {
+  margin-top: 0;
+}
+
+.card {
+  background: #e6e6e6;
+  padding: 16px;
+  border: 1px solid #ccc;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.status-icon {
+  margin: 0 8px;
+  color: #222;
+}

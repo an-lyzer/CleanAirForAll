@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanAirForAll</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Inria+Sans:wght@700&family=Raleway:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="control-admin.css">
+</head>
+<body>
+    <!-- Cabecera -->
+    <div class="container">
+        <!-- <app-header [showNotifications]="false" buttonLabel="ADMIN" buttonLink="/admin"></app-header>
+        -->
+        <!-- Contenido principal -->
+        <main class="dashboard">
+            <!-- Log de consola -->
+            <section class="console-log">
+                <h2>Console Log</h2>
+                <pre *ngFor="let log of logs">{{ log }}</pre>
+            </section>
+
+            <!-- Valores en crudo -->
+            <section class="card">
+                <h2>Raw Values</h2>
+                <p>PM2.5: {{ rawValues.pm25 }}ug/m3</p>
+                <p>PM10: {{ rawValues.pm10 }}ug/m3</p>
+                <p>High value PM2.5: {{ rawValues.highPm25 }}ug/m3</p>
+                <p>High value PM10: {{ rawValues.highPm10 }}ug/m3</p>
+            </section>
+
+            <!-- Control del dispositivo -->
+            <section class="card">
+                <h2>Device Control</h2>
+                <p>
+                {{ airFilter1.name }}
+                <span class="status-icon">{{ airFilter1.icon }}</span>
+                <strong>{{ airFilter1.status }}</strong>
+                </p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

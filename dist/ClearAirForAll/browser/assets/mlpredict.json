@@ -1,0 +1,30 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*"
+  },
+  "body": [
+    {
+      "local_time_base": "2025-06-18 17:24:44",
+      "pm10_real": 13,
+      "pm10_pred": 12,
+      "pm25_real": 8,
+      "pm25_pred": 7
+    },
+    {
+      "local_time_base": "2025-06-18 17:24:39",
+      "pm10_real": 5,
+      "pm10_pred": 6,
+      "pm25_real": 5,
+      "pm25_pred": 6
+    },
+    {
+      "local_time_base": "2025-06-18 17:24:34",
+      "pm10_real": 5,
+      "pm10_pred": 5,
+      "pm25_real": 5,
+      "pm25_pred": 4
+    }
+  ]
+}

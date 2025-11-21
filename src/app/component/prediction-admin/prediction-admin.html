@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanAirForAll</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Inria+Sans:wght@700&family=Raleway:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="prediction-admin.css">
+</head>
+
+<body>
+    <!-- Cabecera -->
+    <div class="container">
+        <!-- <app-header [showNotifications]="showNotifications" [notifications]="notifications" buttonLabel="ADMIN"
+            buttonLink="/admin"></app-header> -->
+        <!-- Valores en crudo
+            <div class="diagram-prediction-card">
+                <p>Precision ML: {{ data.percentage }} %</p>
+                <p>Alerta de umbral de contaminacion: {{ data.value }}ug/m3 a las {{ data.time }}</p>
+            </div> -->
+
+        <div class="view-selector">
+            <label for="viewMode">Mostrar:</label>
+            <select id="viewMode" [(ngModel)]="viewMode">
+                <option value="dashboard">Dashboard calidad del aire</option>
+                <option value="predictions">Predicciones</option>
+                <option value="raw">Datos crudos</option>
+                <option value="all">Todo junto</option>
+            </select>
+        </div>
+
+        <div *ngIf="viewMode === 'dashboard' || viewMode === 'all'">
+            <!-- Aquí puedes reutilizar el componente del dashboard o su código -->
+            <app-homepage [showHeader]="false"></app-homepage>
+        </div>
+
+        <div *ngIf="viewMode === 'predictions' || viewMode === 'all'">
+            <div class="diagram-prediction-card">
+                <div class="chart-header">
+                    <h3>Predicción de contaminación</h3>
+                    <span class="filter-icon">&#x1F50D;</span>
+                </div>
+
+                <!-- Selector de fecha y botón -->
+                <div class="prediction-controls">
+                    <label for="fechaPrediccion">Selecciona la fecha:</label>
+                    <input id="fechaPrediccion" type="date" [(ngModel)]="fechaSeleccionada" class="date-input" />
+                    <button (click)="mostrarPredicciones(fechaSeleccionada)" class="btn-prediccion">
+                        Generar predicción
+                    </button>
+                </div>
+
+                <div class="charts-row" *ngIf="datosGraficoCargados; else noData">
+                    <!-- Gráfico PM2.5 SOLO PREDICCIÓN -->
+                    <div class="chart-container">
+                        <canvas baseChart [datasets]="lineChartDataPM25" [labels]="lineChartLabelsPM25"
+                            [options]="lineChartOptions" [type]="lineChartType" [legend]="true">
+                        </canvas>
+                        <div class="chart-label">PM2.5 (Predicción)</div>
+                    </div>
+
+                    <!-- Gráfico PM10 SOLO PREDICCIÓN -->
+                    <div class="chart-container">
+                        <canvas baseChart [datasets]="lineChartDataPM10" [labels]="lineChartLabelsPM10"
+                            [options]="lineChartOptions" [type]="lineChartType" [legend]="true">
+                        </canvas>
+                        <div class="chart-label">PM10 (Predicción)</div>
+                    </div>
+                </div>
+
+                <ng-template #noData>
+                    <p class="no-data-text">No se encontraron datos para graficar</p>
+                </ng-template>
+            </div>
+        </div>
+
+        <!-- Apartado para datos crudos -->
+        <div *ngIf="viewMode === 'raw' || viewMode === 'all'">
+            <div class="diagram-prediction-card">
+                <div class="chart-header">
+                    <h3>Datos crudos del sensor</h3>
+                </div>
+                <div class="prediction-controls">
+                    <label for="fechaCrudos">Selecciona la fecha:</label>
+                    <input id="fechaCrudos" type="date" [(ngModel)]="fechaCrudos" class="date-input" />
+                    <button (click)="mostrarDatosCrudos(fechaCrudos)" class="btn-prediccion">
+                        Consultar datos crudos
+                    </button>
+                </div>
+                <div class="raw-data-table" style="margin-top:2em;">
+                    <table border="1" style="width:100%;text-align:center;">
+                        <thead>
+                            <tr>
+                                <th>Fecha/Hora</th>
+                                <th>PM10</th>
+                                <th>PM2.5</th>
+                                <th>Taller ID</th> <!-- Nueva columna -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let dato of datosCrudos">
+                                <td>{{ dato.local_time_base || dato.time }}</td>
+                                <td [ngClass]="{
+                'pm-green': (dato.pm10_real ?? dato.PM10 ?? dato.pm10) < 50,
+                'pm-yellow': (dato.pm10_real ?? dato.PM10 ?? dato.pm10) >= 50 && (dato.pm10_real ?? dato.PM10 ?? dato.pm10) < 100,
+                'pm-red': (dato.pm10_real ?? dato.PM10 ?? dato.pm10) >= 100
+            }">
+                                    {{ dato.pm10_real ?? dato.PM10 ?? dato.pm10 }}
+                                </td>
+                                <td [ngClass]="{
+                'pm-green': (dato.pm25_real ?? dato.PM25 ?? dato.pm25) < 50,
+                'pm-yellow': (dato.pm25_real ?? dato.PM25 ?? dato.pm25) >= 50 && (dato.pm25_real ?? dato.PM25 ?? dato.pm25) < 100,
+                'pm-red': (dato.pm25_real ?? dato.PM25 ?? dato.pm25) >= 100
+            }">
+                                    {{ dato.pm25_real ?? dato.PM25 ?? dato.pm25 }}
+                                </td>
+                                <td>{{ dato.taller_id }}</td> <!-- Nueva celda -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ...dentro de mostrarPredicciones...
+        const data = typeof response.body === 'string' ? JSON.parse(response.body) : response.body;
+        if (!Array.isArray(data)) {
+            this.datosGraficoCargados = false;
+            this.lineChartLabelsPM25 = [];
+            this.lineChartDataPM25 = [];
+            this.lineChartLabelsPM10 = [];
+            this.lineChartDataPM10 = [];
+            return;
+        }
+
+        // ...después de obtener pm25Pred y pm10Pred...
+        const maxPM25 = Math.max(...pm25Pred, 60); // 60 es el mínimo por defecto
+        const maxPM10 = Math.max(...pm10Pred, 60);
+
+        this.lineChartOptions = {
+            ...this.lineChartOptions,
+            scales: {
+                x: {},
+                y: {
+                    beginAtZero: true,
+                    max: Math.ceil(Math.max(maxPM25, maxPM10) / 10) * 10 // Redondea al siguiente múltiplo de 10
+                }
+            }
+        };
+    </script>
+</body>
+
+</html>

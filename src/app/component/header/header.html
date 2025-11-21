@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PantallaPrincippal - CleanAirForAll</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Inria+Sans:wght@700&family=Raleway:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="header.css">
+</head>
+
+<body>
+  <!-- Cabecera -->
+  <div class="container">
+    <header class="header">
+      <button class="menu-toggle" (click)="toggleSidebar()">☰ <b>CleanAirForAll</b></button>
+
+      <div class="header__actions">
+        <!-- Notificaciones (condicional) -->
+        <ng-container *ngIf="showNotifications && notifications?.length">
+          <button class="notifications-btn" (click)="toggleNotifications()" aria-label="Notificaciones">
+            <i class="fas fa-bell"></i>
+          </button>
+
+          <div #notificationsPanel class="notifications-panel" [class.show]="notificationsVisible">
+            <div class="notification-item" *ngFor="let n of notifications">{{ n }}</div>
+          </div>
+        </ng-container>
+
+        <!-- Indicador de Perfil de Usuario -->
+        <span *ngIf="userProfile" class="header__button">
+          {{ userProfile.perfil }}
+        </span>
+      </div>
+    </header>
+  </div>
+
+  <!-- Sidebar limpio solo con texto -->
+  <nav class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar__top">
+      <ul>
+        <!-- Opción de Página Principal Dinámica -->
+        <li *ngIf="userProfile">
+          <a *ngIf="userProfile.perfil === 'dueño'" [routerLink]="['/homepage']">
+            <span>Página Principal</span>
+          </a>
+          <a *ngIf="userProfile.perfil === 'admin'" [routerLink]="['/prediction-admin']">
+            <span>Página Principal</span>
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="['/tutorial']">
+            <span>Tutorial</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="sidebar__bottom">
+      <ul>
+        <!-- Opción para Cerrar Sesión -->
+        <li>
+          <a (click)="onLogout()" style="cursor: pointer;">
+            <span>Cerrar Sesión</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</body>
+
+</html>

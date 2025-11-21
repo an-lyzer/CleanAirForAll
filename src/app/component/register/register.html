@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - CleanAirForAll</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+    <!-- Cabecera -->
+    <div class="container">
+        <header class="header">
+            <h1 class="header__title">CleanAirForAll</h1>
+            <button class="header__button" [routerLink]="['/login']">INICIAR SESION</button>
+        </header>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <h2 class="main-content__title">REGISTRO</h2>
+
+            <form class="register-form" (ngSubmit)="onRegister()" #registerForm="ngForm">
+                <!-- Mensaje de error -->
+                <div *ngIf="errorMessage" class="error-message">
+                    {{ errorMessage }}
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" name="email" class="form-input"
+                        placeholder="userautomotive@email.com" [(ngModel)]="email" required [disabled]="isLoading">
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" id="password" name="password" class="form-input" [(ngModel)]="password"
+                        required [disabled]="isLoading">
+                </div>
+                <div class="form-group">
+                    <label for="repeatPassword" class="form-label">Repetir contraseña</label>
+                    <input type="password" id="repeatPassword" name="repeatPassword" class="form-input"
+                        [(ngModel)]="repeatPassword" required [disabled]="isLoading">
+                </div>
+                <div class="form-group">
+                    <label for="perfil" class="form-label">Perfil</label>
+                    <select id="perfil" name="perfil" class="form-input" [(ngModel)]="perfil" required
+                        [disabled]="isLoading">
+                        <option value="dueño">Dueño</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="register-button" [disabled]="isLoading || !registerForm.form.valid">
+                    <span *ngIf="isLoading">Registrando...</span>
+                    <span *ngIf="!isLoading">SIGUIENTE</span>
+                </button>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanAirForAll</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Inria+Sans:wght@700&family=Raleway:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="homepage.css">
+</head>
+
+<body>
+    <!-- Cabecera -->
+    <div class="container">
+        <!-- <div *ngIf="showHeader">
+            <app-header [notifications]="notifications" [showNotifications]="showNotifications"></app-header>
+        </div> -->
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Card de AirQuality -->
+            <div class="air-quality-card">
+                <h2 class="card-title">Índice de calidad del aire</h2>
+
+                <!-- Spinner mientras carga -->
+                <div *ngIf="isLoadingAirQuality" class="spinner-container">
+                    <div class="spinner"></div>
+                </div>
+
+                <!-- Contenedor de círculos si hay datos y no está cargando -->
+                <div class="circle-container" *ngIf="!isLoadingAirQuality">
+                    <!-- PM2.5 -->
+                    <div class="circle-item">
+                        <div class="circle" [ngStyle]="{
+                               'border-color': (pm25 === null || isStale) 
+                                 ? '#9e9e9e' 
+                                 : (pm25 < 50 ? '#28a745' : (pm25 < 100 ? '#ffc107' : '#d32f2f'))
+                             }">
+                            <span>
+                                {{ (pm25 !== null && !isStale) ? pm25 : '--' }}<br>
+                                <small>µg/m³</small>
+                            </span>
+                        </div>
+                        <div class="circle-label">PM2.5</div>
+                    </div>
+
+                    <!-- PM10 -->
+                    <div class="circle-item">
+                        <div class="circle" [ngStyle]="{
+                               'border-color': (pm10 === null || isStale) 
+                                 ? '#9e9e9e' 
+                                 : (pm10 < 50 ? '#28a745' : (pm10 < 100 ? '#ffc107' : '#d32f2f'))
+                             }">
+                            <span>
+                                {{ (pm10 !== null && !isStale) ? pm10 : '--' }}<br>
+                                <small>µg/m³</small>
+                            </span>
+                        </div>
+                        <div class="circle-label">PM10</div>
+                    </div>
+                </div>
+
+                <!-- Mensaje si no llega nueva data (mismo timestamp por >= 15s) -->
+                <p *ngIf="!isLoadingAirQuality && (isStale || (pm25 === null && pm10 === null))" class="no-data-text"
+                    style="color:#d32f2f;text-align:center;font-weight:bold;">
+                    Datos nuevos no disponibles por falla/ausencia de sensor
+                </p>
+
+                <!-- Leyenda de colores AQI -->
+                <div class="aqi-legend" style="display:flex;justify-content:center;gap:16px;margin-top:12px;">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                        <span
+                            style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#28a745;"></span>
+                        <span style="font-size:13px;">Bueno: 0-50&nbsp;µg/m³</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                        <span
+                            style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#ffc107;"></span>
+                        <span style="font-size:13px;">Moderado: 51-100&nbsp;µg/m³</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                        <span
+                            style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#d32f2f;"></span>
+                        <span style="font-size:13px;">Dañino: 101+&nbsp;µg/m³</span>
+                    </div>
+                </div>
+                <ng-template #noData>
+                    <!-- Si no hay datos y no está cargando -->
+                    <p *ngIf="!isLoadingAirQuality" class="no-data-text">Datos nuevos no disponibles por falla/ausencia
+                        de sensor</p>
+                </ng-template>
+            </div>
+
+
+            <!-- Card de Data -->
+            <div class="data-card">
+                <h2 class="section-title">Data</h2>
+                <div class="data-info">
+                    <div>
+                        <span *ngIf="dateTime">Tiempo: {{ dateTime }}</span>
+                        <span *ngIf="!dateTime">Tiempo: <em>No disponible</em></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Card de Gráfico de Línea -->
+            <div class="diagram-history-card">
+                <div class="chart-header">
+                    <h3>Gráfico histórico de contaminación</h3>
+                </div>
+                <div style="text-align:center;margin-bottom:10px;">
+                    <span *ngIf="filtroActual === 'diario'" style="font-weight:bold;">Historial diario</span>
+                    <span *ngIf="filtroActual === 'semanal'" style="font-weight:bold;">Historial promedio semanal</span>
+                    <span *ngIf="filtroActual === 'mensual'" style="font-weight:bold;">Historial promedio mensual</span>
+                </div>
+                <!-- Datepicker solo para filtro diario -->
+                <div *ngIf="filtroActual === 'diario'" class="datepicker-container">
+
+                    <label for="fechaSeleccionada">Selecciona una fecha:</label>
+                    <input id="fechaSeleccionada" type="date" [(ngModel)]="fechaSeleccionada"
+                        (change)="onFechaSeleccionadaChange()" [max]="maxFechaDisponible" [min]="minFechaDisponible" />
+                </div>
+                <!-- Selector de agrupación para diario -->
+                <div *ngIf="filtroActual === 'diario'" class="agrupacion-selector mejorado">
+                    <label for="agrupacion" class="agrupacion-label">
+                        <span class="agrupacion-icon">🕒</span>
+                        Agrupar por:
+                    </label>
+                    <select id="agrupacion" [(ngModel)]="agrupacionDiaria" (change)="fetchChartData('diario')"
+                        class="agrupacion-select">
+                        <option value="minuto">Cada minuto</option>
+                        <option value="hora">Cada 1 hora</option>
+                        <option value="bloque2h">Cada 2 horas</option>
+                    </select>
+                </div>
+
+                <!-- Si hay datos, muestra el gráfico -->
+                <canvas baseChart [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions"
+                    [type]="lineChartType" [legend]="true" height="120">
+                </canvas>
+
+                <!-- Mensaje si no hay datos en el rango seleccionado -->
+                <div *ngIf="noDatosEnRango"
+                    style="margin-top: 1rem; color: #d32f2f; text-align: center; font-weight: bold;">
+                    No existen datos en el rango seleccionado
+                </div>
+
+                <div *ngIf="isLoadingChart" class="spinner-container">
+                    <div class="spinner"></div>
+                </div>
+                <!-- Mensaje si no hay datos -->
+                <!-- <p *ngIf="!datosGraficoCargados" class="no-data-text">
+                    No existen rangos en el dato seleccionado
+                </p> -->
+            </div>
+
+            <!-- Filtros y Descargas -->
+            <div class="filters-download-card">
+                <div class="filter-buttons">
+                    <h3 class="section-title">Agrupar gráficos por:</h3>
+                    <button class="filter-btn" [class.active-filter-btn]="filtroActual === 'diario'"
+                        (click)="fetchChartData('diario')">DIA</button>
+                    <button class="filter-btn" [class.active-filter-btn]="filtroActual === 'semanal'"
+                        (click)="fetchChartData('semanal')">SEMANA</button>
+                    <button class="filter-btn" [class.active-filter-btn]="filtroActual === 'mensual'"
+                        (click)="fetchChartData('mensual')">MES</button>
+                </div>
+
+                <div class="report-section">
+                    <h3 class="section-title">Descargar reportes (día seleccionado)</h3>
+                    <div class="report-buttons">
+                        <button class="report-btn pdf" (click)="downloadReport('pdf')">PDF</button>
+                        <button class="report-btn excel" (click)="downloadReport('excel')">EXCEL</button>
+                    </div>
+                    <div *ngIf="noDatosParaDescargar"
+                        style="color:#d32f2f; text-align:center; margin-top:8px; font-weight:bold;">
+                        No se puede descargar por ausencia de datos elegir otra fecha
+                    </div>
+                    <div *ngIf="mensajeDescarga"
+                        style="color:#388e3c; text-align:center; margin-top:8px; font-weight:bold;">
+                        {{ mensajeDescarga }}
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>

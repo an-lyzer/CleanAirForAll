@@ -1,0 +1,315 @@
+.agrupacion-selector.mejorado {
+  background: linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%);
+  border-radius: 12px;
+  padding: 16px 18px 12px 18px;
+  margin: 12px 0 18px 0;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  width: auto;
+  max-width: 100%;
+}
+.agrupacion-label {
+  color: #0369a1;
+  font-weight: bold;
+  font-size: 0.92rem;
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.agrupacion-select {
+  background: #fff;
+  border: 1.5px solid #38bdf8;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.95rem;
+  color: #0369a1;
+  outline: none;
+  transition: border 0.2s;
+}
+.agrupacion-select:focus {
+  border: 2px solid #0284c7;
+  background: #e0f2fe;
+}
+.datepicker-container {
+  background: linear-gradient(90deg, #e0f2fe 0%, #bae6fd 100%);
+  border-radius: 12px;
+  padding: 16px 18px 12px 18px;
+  margin: 12px 0 18px 0;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  width: auto;
+  max-width: 100%;
+}
+.datepicker-container label {
+  color: #0369a1;
+  font-weight: bold;
+  font-size: 0.92rem;
+  margin-right: 8px;
+}
+.datepicker-container input[type="date"] {
+  background: #fff;
+  border: 1.5px solid #38bdf8;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.95rem;
+  color: #0369a1;
+  outline: none;
+  transition: border 0.2s;
+}
+.datepicker-container input[type="date"]:focus {
+  border: 2px solid #0284c7;
+  background: #e0f2fe;
+}
+.active-filter-btn {
+  background-color: #0369a1 !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.2);
+  border: 2px solid #0284c7;
+  outline: none;
+}
+.main-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* columna 1 pequeña, columna 2 más ancha */  /* 2 columnas fijas */
+  grid-template-rows: auto, auto;    /* 2 filas fijas */
+    grid-template-areas:
+    "air-quality data"
+    "history filters";
+  gap: 16px;
+  padding: 20px;
+  height: 100vh; /* Opcional: altura de toda la pantalla para distribución simétrica */
+  box-sizing: border-box;
+}
+/*DISEÑO TEXTO CARD AIRQUALITY*/
+.no-data-text {
+  color: #d32f2f;
+  font-weight: bold;
+  text-align: center;
+  margin: 10px 0 0;
+  font-size: 1rem;
+}
+
+/*Diseño Card AirQuality*/
+.air-quality-card {
+  grid-area: air-quality;
+  width: 100%;
+  height: auto;
+
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.card-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.circle-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.circle-item {
+  text-align: center;
+}
+.circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: #000;
+  background-color: transparent; /* Sin relleno */
+  border: 10px solid #999; /* Borde gris por defecto (opcional) */
+}
+
+.pm25 {
+  border-color: yellow;
+  color: #000;
+}
+
+.pm10 {
+  border-color: red;
+  color: #000;
+}
+
+/*Diseño Diagrama de Lineas*/
+.diagram-history-card {
+    grid-area: history;
+  width: 100%;
+  height: auto;
+
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.chart-container {
+  background-color: #d3d3d3;
+  padding: 16px;
+  border-radius: 8px;
+  width: 400px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-header h3 {
+  margin: 0;
+}
+
+.filter-icon {
+  font-size: 20px;
+  cursor: pointer;
+}
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+}
+
+.spinner {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #007bff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/*Diseño De data*/
+.data-card {
+  grid-area: data;
+  width: 100%;
+  height: auto;
+
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.section-title {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.data-info p {
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+/*Filtros y DeSCARGAS*/
+.filters-download-card {
+  grid-area: filters;
+  width: 100%;
+  height: auto;
+
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.filters-download-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #e5e7eb;
+  padding: 16px;
+  border-radius: 8px;
+  min-width: 220px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.filter-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-btn {
+  background-color: #0284c7;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.filter-btn:hover {
+  background-color: #0369a1;
+}
+
+.report-section {
+  margin-top: 8px;
+}
+
+.report-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.report-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+}
+
+.report-btn.pdf {
+  background-color: #c74502;
+}
+
+.report-btn.excel {
+  background-color: #22c702;
+}
+
+.report-btn:hover {
+  opacity: 0.9;
+}
